@@ -19,14 +19,14 @@ jobs:
     steps:
       - name: Mint GitHub App token
         id: app-token
-        uses: weni-ai/vtex-loc-automation/.github/actions/mint-loc-github-app-token@main
+        uses: vtex/vtex-loc-automation/.github/actions/mint-loc-github-app-token@main
         with:
           repository: vtex/localization-tools
           app-id: ${{ secrets.LOC_GITHUB_APP_ID }}
           private-key: ${{ secrets.LOC_GITHUB_APP_PRIVATE_KEY }}
 
       - name: Dispatch ticket to localization-tools
-        uses: weni-ai/vtex-loc-automation/.github/actions/dispatch-loc-ticket@main
+        uses: vtex/vtex-loc-automation/.github/actions/dispatch-loc-ticket@main
         with:
           token: ${{ steps.app-token.outputs.token }}
           target_repository: vtex/localization-tools
