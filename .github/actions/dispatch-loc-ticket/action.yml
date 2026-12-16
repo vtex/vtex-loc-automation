@@ -1,5 +1,5 @@
 # POST repository_dispatch to vtex/localization-tools (or another target repo).
-# Hosted on weni-ai/vtex-loc-automation for in-org `uses:` (weni is outside VTEX Enterprise).
+# Hosted on public vtex/vtex-loc-automation so weni-ai repos (outside VTEX Enterprise) can `uses:` it.
 
 name: Dispatch Loc ticket
 description: >

@@ -1,11 +1,12 @@
-# weni-ai/vtex-loc-automation — seed contents
+# vtex/vtex-loc-automation — seed contents
 
-Copy **everything under this folder** to the root of a new private repo
-`weni-ai/vtex-loc-automation` (this directory *is* the repo root).
+Copy **everything under this folder** to the root of the public repo
+`vtex/vtex-loc-automation` (this directory *is* the repo root).
 
 `weni-ai` is **outside** the VTEX GitHub Enterprise, so product repos cannot
-`uses: vtex/localization-tools/...`. This host mirrors only the thin Actions
-surface needed in-org. The Loc **ticket + agent** pipeline stays on
+`uses: vtex/localization-tools/...` (internal). This host mirrors only the thin
+Actions surface they need, and must stay public so `weni-ai` repos can reach it.
+The Loc **ticket + agent** pipeline stays on
 `vtex/localization-tools` (via `repository_dispatch`).
 
 ## What this repo hosts
@@ -22,10 +23,10 @@ It does **not** run Jira/Crowdin/agent jobs.
 
 ## Org admin checklist (once)
 
-1. Create private repo `weni-ai/vtex-loc-automation` and push this tree to `main`.
-2. **Settings → Actions → General → Access** → *Accessible from repositories in the weni-ai organization* (required for sibling repos to `uses:` this host).
+1. Keep `vtex/vtex-loc-automation` public, with this tree on `main`.
+2. `weni-ai` Actions policy must allow actions and reusable workflows from `vtex/vtex-loc-automation`.
 3. Install the **VTEX Localization Automation** GitHub App on:
-   - `weni-ai/vtex-loc-automation` (optional but fine)
+   - `vtex/vtex-loc-automation` (optional but fine)
    - every product repo that will run lock/ticket
    - (already) `vtex/localization-tools`
 4. Add **org** Actions secrets (same values as VTEX org):
@@ -47,4 +48,4 @@ When lock/actions change in `vtex/localization-tools`, re-copy:
 - `.github/actions/dispatch-loc-ticket`
 - `.github/actions/localization-lock`
 
-Keep `uses: weni-ai/vtex-loc-automation/...` and `target_repository: vtex/localization-tools` in consumers.
+Keep `uses: vtex/vtex-loc-automation/...` and `target_repository: vtex/localization-tools` in consumers.

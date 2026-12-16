@@ -16,4 +16,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: weni-ai/vtex-loc-automation/.github/workflows/localization-lock.yml@main
+    uses: vtex/vtex-loc-automation/.github/workflows/localization-lock.yml@main
